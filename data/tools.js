@@ -138,5 +138,18 @@ const TOOLS = [
     description: "手机端 AI 编码代理遥控器：经 SSH 连入运行 herdr 的电脑，查看状态、应答提问、派发任务。",
     notes: "实验性软件，从 GitHub Releases 下载 APK 侧载安装；电脑端需运行 herdr 且 SSH 可达（python3 用于聊天/文件视图）；支持 Claude Code、Codex、Grok、Copilot CLI、OpenCode 等十余种代理；密钥与聊天仅存手机，Android Keystore 加密。",
     addedAt: "2026-11-20"
+  },
+  {
+    name: "Nova 星语输入法",
+    url: "https://github.com/nova-ime/nova-windows",
+    homepage: "https://github.com/nova-ime/nova-windows/releases/latest",
+    logo: "assets/logos/nova-ime.png",
+    category: "输入法",
+    tags: ["input-method", "rime", "gpt2", "pinyin"],
+    status: "in-use",
+    pinned: false,
+    description: "本地运行、不联网的中文整句输入法，Rime 引擎 + GPT-2 模型整句重打分。",
+    notes: "从小狼毫分叉。Releases 下载安装包（约 150MB）双击安装，无签名，SmartScreen 点「仍要运行」；支持全拼及自然码/小鹤/微软/搜狗双拼，与官方小狼毫可共存（用户目录 %APPDATA%\\Nova）。macOS 版在 nova-ime/nova-macos（鼠须管分叉），方案词库模型同套。",
+    addedAt: "2026-12-06"
   }
 ];
