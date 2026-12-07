@@ -151,5 +151,18 @@ const TOOLS = [
     description: "本地运行、不联网的中文整句输入法，Rime 引擎 + GPT-2 模型整句重打分。",
     notes: "从小狼毫分叉。Releases 下载安装包（约 150MB）双击安装，无签名，SmartScreen 点「仍要运行」；支持全拼及自然码/小鹤/微软/搜狗双拼，与官方小狼毫可共存（用户目录 %APPDATA%\\Nova）。macOS 版在 nova-ime/nova-macos（鼠须管分叉），方案词库模型同套。",
     addedAt: "2026-12-06"
+  },
+  {
+    name: "Pulse",
+    url: "https://github.com/jimmgreen/pulse",
+    homepage: "",
+    logo: "assets/logos/pulse.png",
+    category: "文件管理",
+    tags: ["windows", "file-manager", "pinyin", "search"],
+    status: "in-use",
+    pinned: false,
+    description: "Windows 文件管理器，多窗格工作区、拼音搜索、照片墙、标签别名与可预览的批量重命名。",
+    notes: "从 GitHub Releases 下载安装包（Win10/11 x64，另有 Win8.1 兼容版），可启用 PulseIndex 服务实现全盘索引搜索；7z/RAR 预览需另装原生压缩包插件；内置 AI 助手（Ctrl+J）需自行配置 DeepSeek 等兼容模型服务。",
+    addedAt: "2026-12-07"
   }
 ];
