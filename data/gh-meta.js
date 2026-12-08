@@ -5,7 +5,7 @@
 
 window.GH_META = {
   "BurntSushi/ripgrep": {
-    "stars": 70853,
+    "stars": 70924,
     "language": "Rust",
     "license": "Unlicense",
     "topics": [
@@ -18,10 +18,10 @@ window.GH_META = {
     ],
     "lastPush": "2026-11-24T14:57:01Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:15.802Z"
+    "fetchedAt": "2026-12-08T06:56:24.475Z"
   },
   "junegunn/fzf": {
-    "stars": 84909,
+    "stars": 84966,
     "language": "Go",
     "license": "MIT",
     "topics": [
@@ -34,10 +34,10 @@ window.GH_META = {
     ],
     "lastPush": "2026-12-01T05:07:35Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:16.051Z"
+    "fetchedAt": "2026-12-08T06:56:24.753Z"
   },
   "jesseduffield/lazygit": {
-    "stars": 84381,
+    "stars": 84398,
     "language": "Go",
     "license": "MIT",
     "topics": [
@@ -45,12 +45,12 @@ window.GH_META = {
       "git",
       "terminal"
     ],
-    "lastPush": "2026-12-05T14:40:18Z",
+    "lastPush": "2026-12-07T15:46:23Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:16.312Z"
+    "fetchedAt": "2026-12-08T06:56:25.079Z"
   },
   "httpie/cli": {
-    "stars": 38829,
+    "stars": 38828,
     "language": "Python",
     "license": "BSD-3-Clause",
     "topics": [
@@ -63,10 +63,10 @@ window.GH_META = {
     ],
     "lastPush": "2024-12-17T17:30:35Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:16.628Z"
+    "fetchedAt": "2026-12-08T06:56:25.436Z"
   },
   "excalidraw/excalidraw": {
-    "stars": 137011,
+    "stars": 137079,
     "language": "TypeScript",
     "license": "MIT",
     "topics": [
@@ -77,21 +77,21 @@ window.GH_META = {
       "hacktoberfest",
       "productivity"
     ],
-    "lastPush": "2026-12-06T23:09:17Z",
+    "lastPush": "2026-12-07T22:28:04Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:16.915Z"
+    "fetchedAt": "2026-12-08T06:56:25.763Z"
   },
   "mr-wuliu/wupage": {
-    "stars": 868,
+    "stars": 873,
     "language": "TypeScript",
     "license": "GPL-3.0",
     "topics": [],
-    "lastPush": "2026-12-06T06:38:35Z",
+    "lastPush": "2026-12-08T06:04:31Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:17.199Z"
+    "fetchedAt": "2026-12-08T06:56:26.097Z"
   },
   "oinkvm/oink": {
-    "stars": 3882,
+    "stars": 3956,
     "language": "Rust",
     "license": "GPL-3.0",
     "topics": [
@@ -102,12 +102,12 @@ window.GH_META = {
       "drag-and-drop",
       "keyboard-sharing"
     ],
-    "lastPush": "2026-12-06T12:06:09Z",
+    "lastPush": "2026-12-07T13:25:53Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:17.466Z"
+    "fetchedAt": "2026-12-08T06:56:26.477Z"
   },
   "jark006/JarkViewer": {
-    "stars": 1419,
+    "stars": 1427,
     "language": "C++",
     "license": "GPL-3.0",
     "topics": [
@@ -118,18 +118,18 @@ window.GH_META = {
       "image-viewer",
       "jarkviewer"
     ],
-    "lastPush": "2026-12-06T21:01:58Z",
+    "lastPush": "2026-12-08T00:05:53Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:17.681Z"
+    "fetchedAt": "2026-12-08T06:56:26.801Z"
   },
   "TeraTermProject/teraterm": {
-    "stars": 1112,
+    "stars": 1118,
     "language": "C",
     "license": "NOASSERTION",
     "topics": [],
-    "lastPush": "2026-12-01T23:55:53Z",
+    "lastPush": "2026-12-07T22:29:49Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:17.986Z"
+    "fetchedAt": "2026-12-08T06:56:27.079Z"
   },
   "BillJr99/HerdrDroid": {
     "stars": 0,
@@ -138,10 +138,10 @@ window.GH_META = {
     "topics": [],
     "lastPush": "2026-12-06T17:36:55Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:18.295Z"
+    "fetchedAt": "2026-12-08T06:56:27.412Z"
   },
   "nova-ime/nova-windows": {
-    "stars": 120,
+    "stars": 128,
     "language": "C++",
     "license": "GPL-3.0",
     "topics": [
@@ -154,6 +154,15 @@ window.GH_META = {
     ],
     "lastPush": "2026-12-02T23:04:59Z",
     "archived": false,
-    "fetchedAt": "2026-12-07T02:10:18.626Z"
+    "fetchedAt": "2026-12-08T06:56:27.794Z"
+  },
+  "jimmgreen/pulse": {
+    "stars": 2485,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "topics": [],
+    "lastPush": "2026-11-30T10:09:50Z",
+    "archived": false,
+    "fetchedAt": "2026-12-08T06:56:28.050Z"
   }
 };
