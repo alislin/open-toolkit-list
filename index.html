@@ -152,7 +152,19 @@
   details.card summary::-webkit-details-marker { display: none; }
   .card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .card-name { font-size: 15px; font-weight: 700; }
-  .pin { font-size: 12px; }
+  /* 名称后的图钉按钮：实心=已钉选（常亮），空心=未钉选（悬停名称/按钮时浮现） */
+  .pin-btn {
+    border: none; background: none; padding: 0 1px; margin-left: 2px;
+    display: inline-flex; align-items: center;
+    color: var(--muted); cursor: pointer;
+    opacity: 0; transition: opacity .12s;
+  }
+  .pin-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .card-name:hover + .pin-btn, .pin-btn:hover { opacity: .7; }
+  .pin-btn:focus-visible { opacity: .7; outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+  .pin-btn.pinned { color: var(--accent); opacity: 1; }
+  .pin-btn.pinned svg { fill: currentColor; }
+  @media (hover: none) { .pin-btn { opacity: .45; } }   /* 触屏无 hover：淡显常驻 */
   .archived {
     font-size: 11px; padding: 1px 7px; border-radius: 999px;
     background: rgba(220, 38, 38, .12); color: var(--danger);
@@ -333,6 +345,25 @@
     return null;
   }
 
+  // ---------------- 访客自选置顶 ----------------
+  // tools.js 的 pinned 为全体访客的默认基线；钉选/取消以 localStorage（ot-pins）覆盖，不回写数据源
+  const PIN_KEY = "ot-pins";            // url → true|false
+  let pinOverrides = {};
+  try { pinOverrides = JSON.parse(localStorage.getItem(PIN_KEY) || "{}"); } catch { pinOverrides = {}; }
+  const savePins = () => { try { localStorage.setItem(PIN_KEY, JSON.stringify(pinOverrides)); } catch {} };
+
+  const isPinned = t => (t.url in pinOverrides) ? !!pinOverrides[t.url] : !!t.pinned;
+
+  // 图钉图标：实心=已钉选，空心=未钉选
+  const PIN_SVG =
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>`;
+
+  function togglePin(t) {
+    pinOverrides[t.url] = !isPinned(t);
+    savePins();
+    render();
+  }
+
   // ---------------- 工具函数 ----------------
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -384,7 +415,7 @@
   };
 
   function sortTools(list) {
-    const pin = t => (t.pinned ? 0 : 1);
+    const pin = t => (isPinned(t) ? 0 : 1);   // 有效置顶 = 访客覆盖 > tools.js 默认
     const gh = t => effGh(t) || {};
     const cmp = {
       added:  (a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || "")),
@@ -451,6 +482,7 @@
       if (rel) meta.push(`更新于 ${esc(rel)}`);
     }
     const st = STATUS_META[t.status] || { label: t.status };
+    const pinned = isPinned(t);
 
     // logo 三档兜底：tools.js 的 logo 字段 → GitHub 账号头像 → 首字母色块
     const key = ghKey(t.url);
@@ -483,7 +515,7 @@
         <div class="card-top">
           ${logo}
           <span class="card-name">${esc(t.name)}</span>
-          ${t.pinned ? `<span class="pin" title="置顶">📌</span>` : ""}
+          <button class="pin-btn${pinned ? " pinned" : ""}" data-pin="${esc(t.url)}" title="${pinned ? "取消置顶" : "置顶"}" aria-pressed="${pinned}">${PIN_SVG}</button>
           ${gh && gh.archived ? `<span class="archived" title="上游仓库已归档">已归档</span>` : ""}
           <span class="status st-${esc(t.status)}">${esc(st.label)}</span>
         </div>
@@ -649,6 +681,15 @@
       img.remove();
     }
   }, true);
+
+  // 访客自选置顶：点击名称后的图钉切换；按钮在 summary 内，preventDefault 避免展开/收起卡片
+  $("cards").addEventListener("click", e => {
+    const btn = e.target.closest(".pin-btn");
+    if (!btn) return;
+    e.preventDefault();
+    const t = TOOLS.find(x => x.url === btn.dataset.pin);
+    if (t) togglePin(t);
+  });
 
   $("status-chips").addEventListener("click", e => {
     const btn = e.target.closest("[data-status]");

@@ -34,7 +34,7 @@
   category: "浏览器扩展",            // 单一主分类（中文）
   tags: ["browser-extension", ...], // 小写英文标签，3~4 个为宜
   status: "in-use",                 // 见下方状态表
-  pinned: false,                    // 是否置顶展示
+  pinned: false,                    // 默认置顶（访客可在页面自行覆盖，状态存于浏览器 localStorage）
   description: "中文一句话描述",
   notes: "个人使用心得 / 安装方式 / 注意事项",   // 无内容可填 ""
   addedAt: "2026-11-08"             // 收录日期
