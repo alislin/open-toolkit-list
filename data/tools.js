@@ -164,5 +164,18 @@ const TOOLS = [
     description: "Windows 文件管理器，多窗格工作区、拼音搜索、照片墙、标签别名与可预览的批量重命名。",
     notes: "从 GitHub Releases 下载安装包（Win10/11 x64，另有 Win8.1 兼容版），可启用 PulseIndex 服务实现全盘索引搜索；7z/RAR 预览需另装原生压缩包插件；内置 AI 助手（Ctrl+J）需自行配置 DeepSeek 等兼容模型服务。",
     addedAt: "2026-12-07"
+  },
+  {
+    name: "Arke",
+    url: "https://github.com/Koimsurai/Arke",
+    homepage: "",
+    logo: "assets/logos/arke.svg",
+    category: "文件管理",
+    tags: ["windows", "rust", "file-manager", "search"],
+    status: "in-use",
+    pinned: false,
+    description: "Rust + GPUI 打造的 Windows 文件管理器，GPU 渲染不卡顿，全盘索引即时搜索。",
+    notes: "安装版/便携单文件版均有 x64 与 ARM64，也可经官方 Scoop bucket 安装；搜索语法兼容 Everything，支持双窗格、Quick Look 预览、批量重命名、zip/7z/RAR 浏览、SFTP/WebDAV。exe 未代码签名，SmartScreen 首次运行会提示；仅 GitHub Releases 为官方渠道，arke-explorer.com 等仿冒站是恶意软件。",
+    addedAt: "2026-12-12"
   }
 ];
