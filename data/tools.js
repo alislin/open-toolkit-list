@@ -177,5 +177,18 @@ const TOOLS = [
     description: "Rust + GPUI 打造的 Windows 文件管理器，GPU 渲染不卡顿，全盘索引即时搜索。",
     notes: "安装版/便携单文件版均有 x64 与 ARM64，也可经官方 Scoop bucket 安装；搜索语法兼容 Everything，支持双窗格、Quick Look 预览、批量重命名、zip/7z/RAR 浏览、SFTP/WebDAV。exe 未代码签名，SmartScreen 首次运行会提示；仅 GitHub Releases 为官方渠道，arke-explorer.com 等仿冒站是恶意软件。",
     addedAt: "2026-12-12"
+  },
+  {
+    name: "ego lite",
+    url: "https://github.com/citrolabs/ego-lite",
+    homepage: "https://lite.ego.app/",
+    logo: "assets/logos/ego-lite.png",
+    category: "AI 编程",
+    tags: ["ai-agents", "browser", "web-automation"],
+    status: "in-use",
+    pinned: false,
+    description: "为 AI 代理设计的浏览器：代理在隔离 Space 中并行跑网页自动化，不抢占你的标签页。",
+    notes: "macOS / Windows 官网下载应用（Linux 在路线图中），或 npx skills add citrolabs/ego-lite 只装 ego-browser 技能、由代理引导装应用；首次启动可一键迁移 Chrome 登录态/Cookie/扩展/书签；Claude Code、Codex、Cursor 等代理 CLI 经 /ego-browser 调用，能力封装为 JS 函数一次执行，比 CLI 循环更快更省 token；数据本地存储，仓库代码 MIT。",
+    addedAt: "2026-12-23"
   }
 ];
